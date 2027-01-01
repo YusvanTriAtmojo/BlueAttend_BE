@@ -34,12 +34,12 @@ const notification = ref({
 
 // Pagination
 const totalPages = computed(() =>
-    Math.ceil(bles.value.length / perPage)
+    Math.ceil(filteredBle.value.length / perPage)
 );
 
 const paginatedBles = computed(() => {
     const start = (currentPage.value - 1) * perPage;
-    return bles.value.slice(start, start + perPage);
+    return filteredBle.value.slice(start, start + perPage);
 });
 
 // memuat data BLE
@@ -66,6 +66,21 @@ async function loadBle() {
     } finally {
         loading.value = false;
     }
+}
+
+const searchNama = ref("");
+const filteredBle = computed(() => {
+    const keyword = searchNama.value.trim().toLowerCase();
+
+    if (!keyword) return bles.value;
+
+    return bles.value.filter((ble) =>
+        (ble.nama_device || "").toLowerCase().includes(keyword)
+    );
+});
+
+function cariBle() {
+    currentPage.value = 1;
 }
 
 function konfirmasiHapus(ble) {
@@ -148,8 +163,45 @@ onMounted(() => {
                 </div>
 
                 <AppButton @click="router.push('/ble/create')">
-                    + Tambah BLE
+                    + Tambah
                 </AppButton>
+            </div>
+            <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4">
+                <div class="relative w-full md:max-w-sm">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <circle cx="11" cy="11" r="8" />
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="m21 21-4.35-4.35"
+                        />
+                    </svg>
+
+                    <input
+                        v-model="searchNama"
+                        @input="cariBle"
+                        type="text"
+                        placeholder="Cari nama ..."
+                        class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 py-2.5 pl-10 pr-10 text-sm text-slate-800 dark:text-white placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    />
+
+                    <button
+                        v-if="searchNama"
+                        @click="searchNama = ''; cariBle()"
+                        type="button"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-red-500"
+                        title="Hapus pencarian"
+                    >
+                        &times;
+                    </button>
+                </div>
             </div>
 
             <AppTable>

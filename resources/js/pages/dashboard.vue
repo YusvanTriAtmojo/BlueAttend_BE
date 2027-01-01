@@ -4,6 +4,7 @@ import AdminLayout from "../layouts/adminLayout.vue";
 import StatCard from "../components/statCard.vue";
 import AppCard from "../components/appCard.vue";
 import { getDashboard } from "../services/dashboardService";
+import { UserIcon } from "@heroicons/vue/24/outline";
 
 const dashboard = ref({
     total_user: 0,
@@ -46,11 +47,6 @@ onMounted(() => {
 <template>
     <AdminLayout>
         <div class="space-y-8">
-            <div class="rounded-3xl bg-gradient-to-r from-primary to-primary-gradient p-8 text-white shadow-lg">
-                <h1 class="text-3xl font-bold">Dashboard</h1>
-                <p class="mt-2 text-primary-light">ADMIN BlueAttend</p>
-            </div>
-
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                 <StatCard
                     title="Total User"
@@ -86,8 +82,8 @@ onMounted(() => {
                         :key="presensi.id"
                         class="flex items-center gap-4 rounded-xl p-3 transition hover:bg-surface-hover dark:hover:bg-dark-surface"
                     >
-                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-lg">
-                            👤
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
+                            <UserIcon class="h-5 w-5" />
                         </div>
 
                         <div class="min-w-0 flex-1">
